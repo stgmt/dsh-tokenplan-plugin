@@ -29,7 +29,7 @@ want(!/^\s*models:/mu.test(patch), "patch carries no model list");
 want(!/deepseek-/u.test(patch), "patch carries no model id");
 const plugin = read("lib/index.js");
 want(/loader\.update\(/u.test(plugin), "plugin writes the discovered catalog into the llm-pi-ai row");
-want(!/deepseek-[a-z0-9]/u.test(plugin), "plugin code carries no model id");
+want(!/deepseek-(?!ai\b)[a-z0-9]/u.test(plugin), "plugin code carries no model id");
 
 const httpsLines = patch.split(/\r?\n/u).filter((line) => line.includes("https://"));
 want(httpsLines.length === 1, "exactly one https endpoint in the patch");

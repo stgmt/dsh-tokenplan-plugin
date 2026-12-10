@@ -10,7 +10,15 @@ dsh plugin --profile web add tokenplan-dsh
 провайдера в выборе модели нет — патч не применился: проверьте версию DSH
 (ожидается 0.2.x) и что строка `llm-pi-ai` не переименована.
 
-## 2. Ключ
+## 2. Вход по коду устройства
+
+В чате DSH: `/tokenplan-login`. Плагин создаст код, откроет страницу
+подтверждения и сохранит ключ в credential-сервис. Ручной ввод ключа остаётся
+запасным путём для headless/CI:
+
+```sh
+dsh credentials set TOKENPLAN_API_KEY <key>
+```
 
 ```sh
 dsh credentials set TOKENPLAN_API_KEY <key>
