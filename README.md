@@ -10,9 +10,13 @@
 
 ## Установка
 
+Пока пакет не опубликован в npm, ставится прямо из публичного репозитория:
+
 ```sh
-dsh plugin --profile web add tokenplan-dsh
+dsh plugin --profile web add github:stgmt/tokenplan-dsh
 ```
+
+После публикации в npm та же установка короче: `dsh plugin --profile web add tokenplan-dsh`.
 
 Затем один раз сохраните ключ устройства:
 
@@ -59,3 +63,4 @@ dsh credentials set TOKENPLAN_API_KEY <key>
 ## Лицензия
 
 MIT, см. [LICENSE](LICENSE). Сторонние модули — в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
