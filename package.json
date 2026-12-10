@@ -1,6 +1,6 @@
 {
   "name": "tokenplan-dsh",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Tokenplan subscription as a model provider for DeepSeek Harness (dsh)",
   "type": "module",
   "license": "MIT",
@@ -15,4 +15,5 @@
     "compatibility": { "dsh": ">=0.2.0-rc.5 <0.3" }
   }
 }
+
 

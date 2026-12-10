@@ -28,7 +28,7 @@ want(/^\s*tokenplan:\s*$/mu.test(patch), "patch declares the tokenplan route");
 want(patch.includes("api: openai-completions"), "route uses openai-completions");
 want(patch.includes("baseURL: https://tokenplan.aipomogator.ru/v1"), "route uses the Tokenplan host");
 want(patch.includes("apiKeyEnv: TOKENPLAN_API_KEY"), "route reads TOKENPLAN_API_KEY");
-want(patch.includes("id: deepseek-v4.1-flash"), "route declares deepseek-v4.1-flash");
+want(patch.includes("id: deepseek-flash"), "route declares deepseek-flash");
 
 const httpsLines = patch.split(/\r?\n/u).filter((line) => line.includes("https://"));
 want(httpsLines.length === 1, "exactly one https endpoint in the patch");
@@ -71,4 +71,5 @@ if (failures.length > 0) {
   process.exit(1);
 }
 console.log("\nall checks passed");
+
 

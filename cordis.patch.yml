@@ -4,6 +4,10 @@
 # выборе). Этот патч заполняет её config: маршрут регистрируется сразу, ключ
 # разрешается на каждый запрос через credential-сервис DSH.
 #
+# Идентификатор модели — ровно тот, что отдаёт GET /v1/models на проде:
+# `deepseek-flash`. Окно контекста и потолок вывода шлюз не публикует, поэтому
+# поля не выдумываются: адаптер берёт умолчания маршрута (1 000 000 / 128 000).
+#
 # Хост Tokenplan задан здесь и переопределяется профилем или --patch-слоем.
 # Второго хоста в коде нет: стенд и прод меняются только этой строкой.
 - id: llm-pi-ai
@@ -15,10 +19,8 @@
         baseURL: https://tokenplan.aipomogator.ru/v1
         apiKeyEnv: TOKENPLAN_API_KEY
         models:
-          - id: deepseek-v4.1-flash
+          - id: deepseek-flash
             name: DeepSeek V4.1 Flash
-            contextWindow: 1048576
-            maxTokens: 384000
             reasoningEfforts:
               off:
               high: high

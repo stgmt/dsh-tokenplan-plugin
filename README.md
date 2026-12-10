@@ -5,7 +5,7 @@
 Плагин не поднимает второй процесс, не проксирует трафик и не хранит секреты:
 он заполняет строку `llm-pi-ai`, которую `dsh-base` монтирует пустой, и после
 установки в выборе модели появляется провайдер **tokenplan** с моделью
-`deepseek-v4.1-flash`. Ключ берётся из credential-сервиса DSH по ссылке
+`deepseek-flash`. Ключ берётся из credential-сервиса DSH по ссылке
 `TOKENPLAN_API_KEY` и в конфигурации не хранится.
 
 ## Установка
@@ -63,4 +63,5 @@ dsh credentials set TOKENPLAN_API_KEY <key>
 ## Лицензия
 
 MIT, см. [LICENSE](LICENSE). Сторонние модули — в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 

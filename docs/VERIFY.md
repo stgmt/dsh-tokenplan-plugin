@@ -18,7 +18,7 @@ dsh credentials set TOKENPLAN_API_KEY <key>
 
 ## 3. Модель и первый запрос
 
-В выборе модели: провайдер **Tokenplan**, модель `deepseek-v4.1-flash`.
+В выборе модели: провайдер **Tokenplan**, модель `deepseek-flash`.
 Первый запрос должен получить обычный ответ в чате.
 
 ## 4. Отказы
@@ -43,3 +43,4 @@ curl -H "Authorization: Bearer <key>" https://tokenplan.aipomogator.ru/v1/models
 
 Соберите профиль с `baseURL` стенда, отправьте запрос и убедитесь, что он ушёл
 на стенд. Прод-ключ для этой проверки не использовать.
+
