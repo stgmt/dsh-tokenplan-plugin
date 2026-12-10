@@ -1,13 +1,14 @@
 {
   "name": "tokenplan-dsh",
-  "version": "0.1.2",
+  "version": "0.2.4",
   "description": "Tokenplan subscription as a model provider for DeepSeek Harness (dsh)",
   "type": "module",
+  "main": "./lib/index.js",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/stgmt/tokenplan-dsh.git" },
   "homepage": "https://github.com/stgmt/tokenplan-dsh#readme",
   "bugs": { "url": "https://github.com/stgmt/tokenplan-dsh/issues" },
-  "files": ["cordis.patch.yml", "README.md", "SECURITY.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "docs"],
+  "files": ["lib", "cordis.patch.yml", "README.md", "SECURITY.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "docs"],
   "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "tokenplan", "llm-provider"],
   "engines": { "node": ">=20" },
   "dsh": {
@@ -15,5 +16,9 @@
     "compatibility": { "dsh": ">=0.2.0-rc.5 <0.3" }
   }
 }
+
+
+
+
 
 

@@ -22,13 +22,14 @@ for (const file of ["cordis.patch.yml", "README.md", "SECURITY.md", "CHANGELOG.m
 }
 
 const patch = read("cordis.patch.yml");
-want(/^\s*-\s*id:\s*llm-pi-ai\s*$/mu.test(patch), "patch targets the llm-pi-ai row");
-want(patch.includes("providers:"), "patch declares providers");
-want(/^\s*tokenplan:\s*$/mu.test(patch), "patch declares the tokenplan route");
-want(patch.includes("api: openai-completions"), "route uses openai-completions");
-want(patch.includes("baseURL: https://tokenplan.aipomogator.ru/v1"), "route uses the Tokenplan host");
-want(patch.includes("apiKeyEnv: TOKENPLAN_API_KEY"), "route reads TOKENPLAN_API_KEY");
-want(patch.includes("id: deepseek-flash"), "route declares deepseek-flash");
+want(/id:\s*tokenplan-dsh/u.test(patch), "patch mounts the tokenplan-dsh plugin");
+want(patch.includes("baseURL: https://tokenplan.aipomogator.ru/v1"), "plugin uses the Tokenplan host");
+want(patch.includes("apiKeyEnv: TOKENPLAN_API_KEY"), "plugin reads TOKENPLAN_API_KEY");
+want(!/^\s*models:/mu.test(patch), "patch carries no model list");
+want(!/deepseek-/u.test(patch), "patch carries no model id");
+const plugin = read("lib/index.js");
+want(/loader\.update\(/u.test(plugin), "plugin writes the discovered catalog into the llm-pi-ai row");
+want(!/deepseek-[a-z0-9]/u.test(plugin), "plugin code carries no model id");
 
 const httpsLines = patch.split(/\r?\n/u).filter((line) => line.includes("https://"));
 want(httpsLines.length === 1, "exactly one https endpoint in the patch");
@@ -71,5 +72,7 @@ if (failures.length > 0) {
   process.exit(1);
 }
 console.log("\nall checks passed");
+
+
 
 
