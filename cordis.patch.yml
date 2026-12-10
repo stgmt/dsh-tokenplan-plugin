@@ -1,4 +1,4 @@
-# tokenplan-dsh: плагин, который сам получает каталог моделей у шлюза.
+# dsh-tokenplan-plugin: плагин, который сам получает каталог моделей у шлюза.
 #
 # Идентификаторов моделей в пакете нет: при старте и по таймеру плагин читает
 # GET {baseURL}/models и записывает найденные модели в config строки
@@ -7,8 +7,8 @@
 #
 # Хост Tokenplan задан здесь и переопределяется профилем или --patch-слоем.
 - insert:
-    - id: tokenplan-dsh
-      name: tokenplan-dsh
+    - id: dsh-tokenplan-plugin
+      name: dsh-tokenplan-plugin
       config:
         baseURL: https://tokenplan.aipomogator.ru/v1
         apiKeyEnv: TOKENPLAN_API_KEY

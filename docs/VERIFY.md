@@ -3,7 +3,7 @@
 ## 1. Пакет и профиль
 
 ```sh
-dsh plugin --profile web add tokenplan-dsh
+dsh plugin --profile web add dsh-tokenplan-plugin
 ```
 
 В профиле появляется строка `llm-pi-ai` с провайдером `tokenplan`. Если

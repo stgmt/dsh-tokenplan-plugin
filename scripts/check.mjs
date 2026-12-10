@@ -10,7 +10,7 @@ const read = (path) => readFileSync(join(root, path), "utf8");
 const want = (condition, message) => (condition ? ok(message) : fail(message));
 
 const pkg = JSON.parse(read("package.json"));
-want(pkg.name === "tokenplan-dsh", "package name is tokenplan-dsh");
+want(pkg.name === "dsh-tokenplan-plugin", "package name is dsh-tokenplan-plugin");
 want(/^\d+\.\d+\.\d+$/.test(pkg.version), "package version is semver");
 want(pkg.license === "MIT", "license is MIT");
 want(pkg.dsh?.bundle?.patch === "./cordis.patch.yml", "dsh bundle patch is declared");
@@ -22,7 +22,7 @@ for (const file of ["cordis.patch.yml", "README.md", "SECURITY.md", "CHANGELOG.m
 }
 
 const patch = read("cordis.patch.yml");
-want(/id:\s*tokenplan-dsh/u.test(patch), "patch mounts the tokenplan-dsh plugin");
+want(/id:\s*dsh-tokenplan-plugin/u.test(patch), "patch mounts the dsh-tokenplan-plugin plugin");
 want(patch.includes("baseURL: https://tokenplan.aipomogator.ru/v1"), "plugin uses the Tokenplan host");
 want(patch.includes("apiKeyEnv: TOKENPLAN_API_KEY"), "plugin reads TOKENPLAN_API_KEY");
 want(!/^\s*models:/mu.test(patch), "patch carries no model list");

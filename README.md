@@ -1,4 +1,4 @@
-# tokenplan-dsh
+# dsh-tokenplan-plugin
 
 Подписка Tokenplan как провайдер моделей в DeepSeek Harness (dsh).
 
@@ -13,10 +13,10 @@
 Пока пакет не опубликован в npm, ставится прямо из публичного репозитория:
 
 ```sh
-dsh plugin --profile web add github:stgmt/tokenplan-dsh
+dsh plugin --profile web add github:stgmt/dsh-tokenplan-plugin
 ```
 
-После публикации в npm та же установка короче: `dsh plugin --profile web add tokenplan-dsh`.
+После публикации в npm та же установка короче: `dsh plugin --profile web add dsh-tokenplan-plugin`.
 
 Затем один раз войдите командой `/tokenplan-login` в чате DSH: плагин откроет страницу подтверждения Tokenplan, вы подтвердите код устройства в браузере, и ключ сохранится в credential-сервис сам. Либо впишите существующий ключ вручную:
 
