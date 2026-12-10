@@ -26,6 +26,16 @@ dsh credentials set TOKENPLAN_API_KEY <key>
 
 Перезапустите `dsh` и выберите модель провайдера Tokenplan (каталог подтянется у шлюза).
 
+## Обновление
+
+Штатный механизм DSH: та же команда `add` с тем же источником обновляет пакет до последнего релиза на месте:
+
+```sh
+dsh plugin --profile web add github:stgmt/dsh-tokenplan-plugin
+```
+
+Если стоит версия старее 0.5.0 (пакет назывался `tokenplan-dsh`), сначала удалите её: `dsh plugin --profile web remove tokenplan-dsh`, затем выполните команду выше. Ключ в credential-сервисе при обновлении не трогается.
+
 ## Хост
 
 По умолчанию маршрут смотрит на `https://tokenplan.aipomogator.ru/v1`. Другой
