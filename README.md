@@ -18,13 +18,13 @@ dsh plugin --profile web add github:stgmt/tokenplan-dsh
 
 После публикации в npm та же установка короче: `dsh plugin --profile web add tokenplan-dsh`.
 
-Затем один раз сохраните ключ устройства:
+Затем один раз войдите командой `/tokenplan-login` в чате DSH: плагин откроет страницу подтверждения Tokenplan, вы подтвердите код устройства в браузере, и ключ сохранится в credential-сервис сам. Либо впишите существующий ключ вручную:
 
 ```sh
 dsh credentials set TOKENPLAN_API_KEY <key>
 ```
 
-Перезапустите `dsh` и выберите модель `tokenplan / deepseek-v4.1-flash`.
+Перезапустите `dsh` и выберите модель провайдера Tokenplan (каталог подтянется у шлюза).
 
 ## Хост
 
@@ -51,7 +51,7 @@ dsh credentials set TOKENPLAN_API_KEY <key>
 ## Ограничения
 
 - Без ключа запрос не уходит: поток завершается `MISSING_CREDENTIAL`.
-- Каталог моделей статический; сверка с `/v1/models` — в `docs/VERIFY.md`.
+- Каталог моделей читается у шлюза (`GET /v1/models`) при старте и по таймеру; сверка — в `docs/VERIFY.md`.
 - Панель расхода, вход по коду устройства и диагностика — следующие версии
   (задачи спеки `dsh-integration`).
 
