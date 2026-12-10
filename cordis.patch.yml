@@ -1,0 +1,27 @@
+# tokenplan-dsh: маршрут провайдера Tokenplan в DeepSeek Harness.
+#
+# dsh-base монтирует строку `llm-pi-ai` пустой (без провайдеров и моделей в
+# выборе). Этот патч заполняет её config: маршрут регистрируется сразу, ключ
+# разрешается на каждый запрос через credential-сервис DSH.
+#
+# Хост Tokenplan задан здесь и переопределяется профилем или --patch-слоем.
+# Второго хоста в коде нет: стенд и прод меняются только этой строкой.
+- id: llm-pi-ai
+  config:
+    providers:
+      tokenplan:
+        displayName: Tokenplan
+        api: openai-completions
+        baseURL: https://tokenplan.aipomogator.ru/v1
+        apiKeyEnv: TOKENPLAN_API_KEY
+        models:
+          - id: deepseek-v4.1-flash
+            name: DeepSeek V4.1 Flash
+            contextWindow: 1048576
+            maxTokens: 384000
+            reasoningEfforts:
+              off:
+              high: high
+        retryPolicy:
+          mode: normal
+          maxRetries: 3
