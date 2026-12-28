@@ -17,7 +17,7 @@ want(pkg.dsh?.bundle?.patch === "./cordis.patch.yml", "dsh bundle patch is decla
 want(typeof pkg.dsh?.compatibility?.dsh === "string", "dsh compatibility range is declared");
 want(Array.isArray(pkg.files) && pkg.files.length > 0, "package files list is not empty");
 
-for (const file of ["cordis.patch.yml", "README.md", "SECURITY.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "docs/CONTRACTS.md", "docs/VERIFY.md"]) {
+for (const file of ["cordis.patch.yml", "README.md", "SECURITY.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "docs/CONTRACTS.md", "docs/VERIFY.md", "scripts/catalog.test.mjs", "scripts/adapter.test.mjs"]) {
   want(existsSync(join(root, file)), `file exists: ${file}`);
 }
 
@@ -34,11 +34,14 @@ want(!/deepseek-(?!ai\b)[a-z0-9]/u.test(plugin), "plugin code carries no model i
 const httpsLines = patch.split(/\r?\n/u).filter((line) => line.includes("https://"));
 want(httpsLines.length === 1, "exactly one https endpoint in the patch");
 want(!/http:\/\//u.test(patch), "patch contains no plain http endpoint");
+const host = patch.match(/baseURL:\s*(https:\/\/[^\s]+)/u)?.[1];
+want(Boolean(host && plugin.includes(`baseURL: '${host}'`)), "default endpoint matches the patch");
+want(!/http:\/\//u.test(plugin), "no plain HTTP endpoint in plugin source");
 
 const sourceFiles = [];
 const walk = (dir) => {
   for (const entry of readdirSync(dir)) {
-    if (["node_modules", ".git", "dist", "lib", "scripts", "docs"].includes(entry)) continue;
+    if (["node_modules", ".git", "dist", "docs"].includes(entry)) continue;
     const full = join(dir, entry);
     const stats = statSync(full);
     if (stats.isDirectory()) walk(full);
@@ -46,7 +49,7 @@ const walk = (dir) => {
   }
 };
 walk(root);
-sourceFiles.push(join(root, "cordis.patch.yml"));
+want(sourceFiles.includes(join(root, "lib", "index.js")), "audit includes shipped plugin code");
 
 const forbidden = [
   [/opencode/iu, "OpenCode reference"],
@@ -57,7 +60,7 @@ const forbidden = [
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/u, "private key"],
 ];
 for (const file of sourceFiles) {
-  if (file.endsWith("scripts/check.mjs")) continue;
+  if (file === fileURLToPath(import.meta.url)) continue;
   const text = readFileSync(file, "utf8");
   for (const [pattern, label] of forbidden) {
     if (pattern.test(text)) fail(`${label} in ${relative(root, file)}`);
